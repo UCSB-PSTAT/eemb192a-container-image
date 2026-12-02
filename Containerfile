@@ -4,8 +4,6 @@ MAINTAINER LSIT Systems <lsitops@lsit.ucsb.edu>
 
 USER root
 
-ENV TF_ENABLE_ONEDNN_OPTS=0
-
 # Install a new ENV for packages that require older Python
 RUN conda create -y -v -n biotools -c agbiome -c bioconda -c conda-forge \
     bbtools \
@@ -65,6 +63,7 @@ RUN conda create -y -v -n biotools -c agbiome -c bioconda -c conda-forge \
     rm anvio-9.tar.gz && \
     mamba clean -afy && \
     ln -s /opt/conda/envs/biotools/lib/jvm/bin/java /opt/conda/envs/biotools/bin/java && \
+    conda run patchelf --clear-execstack $CONDA_PREFIX/lib/libtensorflow_cc.so.2i && \
     fix-permissions /opt/conda
 
 
