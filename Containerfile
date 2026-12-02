@@ -63,7 +63,7 @@ RUN conda create -y -v -n biotools -c agbiome -c bioconda -c conda-forge \
     rm anvio-9.tar.gz && \
     mamba clean -afy && \
     ln -s /opt/conda/envs/biotools/lib/jvm/bin/java /opt/conda/envs/biotools/bin/java && \
-    conda run patchelf --clear-execstack $CONDA_PREFIX/lib/libtensorflow_cc.so.2i && \
+    execstack -c /opt/conda/envs/biotools/lib/python3.13/site-packages/tensorflow/libtensorflow_cc.so.2 && \
     fix-permissions /opt/conda
 
 
