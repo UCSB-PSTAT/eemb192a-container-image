@@ -4,6 +4,8 @@ MAINTAINER LSIT Systems <lsitops@lsit.ucsb.edu>
 
 USER root
 
+RUN apt update && apt install -y execstack && apt-get clean
+
 # Install a new ENV for packages that require older Python
 RUN conda create -y -v -n biotools -c agbiome -c bioconda -c conda-forge \
     bbtools \
