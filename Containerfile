@@ -4,6 +4,8 @@ MAINTAINER LSIT Systems <lsitops@lsit.ucsb.edu>
 
 USER root
 
+RUN apt update && apt install -y patchelf && apt-get clean
+
 # Install a new ENV for packages that require older Python
 RUN conda create -y -v -n biotools -c agbiome -c bioconda -c conda-forge \
     bbtools \
@@ -63,6 +65,7 @@ RUN conda create -y -v -n biotools -c agbiome -c bioconda -c conda-forge \
     rm anvio-9.tar.gz && \
     mamba clean -afy && \
     ln -s /opt/conda/envs/biotools/lib/jvm/bin/java /opt/conda/envs/biotools/bin/java && \
+    find /opt/conda -type f -name \*tensorflow\*.so\* | xargs -n1 patchelf --clear-execstack && \
     fix-permissions /opt/conda
 
 
